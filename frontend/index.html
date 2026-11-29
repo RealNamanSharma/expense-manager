@@ -9,7 +9,7 @@
     <div class="container">
         <h1>Expense Manager</h1>
 
-        <!-- Total Expense Display -->
+
         <div class="total-box">
             Total Expense: ₹<span id="total-amount">0</span>
         </div>
@@ -47,6 +47,39 @@
         </div>
         <h2>Your Expenses</h2>
         <ul id="expense-list"></ul>
+    </div>
+
+    <div id="update-section">
+            <h2>Update Expense</h2>
+            <form id="update-form">
+                <label for="upd_id">Expense ID to Update: </label>
+                <input type="number" id="upd_id" placeholder="Enter existing ID" required>
+                <br>
+
+                <label for="upd_title">New Title: </label>
+                <input type="text" id="upd_title" placeholder="e.g. Dinner" required>
+                <br>
+
+                <label for="upd_amount">New Amount (₹): </label>
+                <input type="number" id="upd_amount" required>
+                <br>
+
+                <label for="upd_category">New Category: </label>
+                <select id="upd_category">
+                    <option value="foods-and-drinks">Foods and Beverages</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="bills">Bills and Recharges</option>
+                    <option value="fees">Fees and courses</option>
+                </select>
+                <br>
+
+                <label for="upd_date">New Date: </label>
+                <input type="date" id="upd_date" required>
+                <br>
+
+                <button type="submit">Update Expense</button>
+            </form>
     </div>
 
     <script src="script.js"></script>

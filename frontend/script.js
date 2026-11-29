@@ -66,4 +66,41 @@ async function deleteExpense(id) {
 }
 
 
+const updateForm = document.getElementById("update-form");
+
+updateForm.addEventListener("submit", async (event) => {
+    event.preventDefault(); // Stop page reload
+
+    const idToUpdate = Number(document.getElementById("upd_id").value);
+
+
+    const updatedExpense = {
+        id: idToUpdate,
+        title: document.getElementById("upd_title").value,
+        amount: Number(document.getElementById("upd_amount").value),
+        category: document.getElementById("upd_category").value,
+        expense_date: document.getElementById("upd_date").value
+    };
+
+
+    const response = await fetch(`${API_URL}/expenses/${idToUpdate}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(updatedExpense)
+    });
+
+    const result = await response.json();
+
+
+    if (result.message) {
+        alert(result.message);
+    } else {
+        updateForm.reset(); 
+        loadExpenses();     
+    }
+});
+
+
 loadExpenses();
