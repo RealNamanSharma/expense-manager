@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from models import Expense
 from database import get_connection
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
