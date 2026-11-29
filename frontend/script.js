@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "";
 
 const form = document.getElementById("expense-form");
 const expenseList = document.getElementById("expense-list");
