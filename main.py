@@ -4,7 +4,12 @@ from database import get_connection
 
 app = FastAPI()
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # Allows all origins (great for local beginners)
+    allow_methods=["*"], # Allows GET, POST, PUT, DELETE
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def home():
