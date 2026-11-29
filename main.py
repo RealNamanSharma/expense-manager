@@ -12,9 +12,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/")
-def home():
-    return {"message": "Welcome to Expense Tracker API"}
+#@app.get("/")
+#def home():
+#    return {"message": "Welcome to Expense Tracker API"}
 
 
 
