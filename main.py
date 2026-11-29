@@ -184,3 +184,5 @@ def update_expense(id: int, exp: Expense):
         return {"message": "Not updated: ID not found"}
 
     return data
+
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
