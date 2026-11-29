@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from models import Expense
 from database import get_connection
 from fastapi.middleware.cors import CORSMiddleware
-
+from fastapi.staticfiles import StaticFiles
 app = FastAPI()
 
 app.add_middleware(
